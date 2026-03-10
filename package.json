@@ -1,0 +1,89 @@
+{
+  "name": "agent-chat",
+  "displayName": "Agent Chat",
+  "description": "Chat sidebar connecting to your REST API agent with SSE streaming",
+  "version": "0.1.0",
+  "publisher": "krishna",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "agent-chat-sidebar",
+          "title": "Agent Chat",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "agent-chat-sidebar": [
+        {
+          "id": "agentChat.chatView",
+          "name": "Chat"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "agentChat.openChat",
+        "title": "Agent Chat: Open Chat Panel",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "agentChat.clearChat",
+        "title": "Agent Chat: Clear Chat"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "agentChat.openChat",
+          "when": "view == agentChat.chatView",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Agent Chat",
+      "properties": {
+        "agentChat.apiEndpoint": {
+          "type": "string",
+          "default": "http://localhost:8000/api/chat",
+          "description": "The REST API endpoint URL for your agent"
+        },
+        "agentChat.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Optional API key sent as Authorization Bearer token"
+        },
+        "agentChat.modelId": {
+          "type": "string",
+          "default": "",
+          "description": "Optional model identifier to send with requests"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "package": "node esbuild.mjs --production"
+  },
+  "devDependencies": {
+    "esbuild": "^0.21.0"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "marked": "^12.0.0",
+    "tailwindcss": "^4.2.1"
+  }
+}

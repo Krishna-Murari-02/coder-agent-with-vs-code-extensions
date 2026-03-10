@@ -1,0 +1,269 @@
+:root {
+  --message-user-bg: var(--vscode-button-background);
+  --message-user-fg: var(--vscode-button-foreground);
+  --message-assistant-bg: var(--vscode-textBlockQuote-background, var(--vscode-editor-background));
+  --message-assistant-fg: var(--vscode-editor-foreground);
+  --message-error-bg: var(--vscode-inputValidation-errorBackground, #5a1d1d);
+  --message-error-fg: var(--vscode-errorForeground, #f48771);
+  --border-color: var(--vscode-panel-border, var(--vscode-widget-border));
+  --input-bg: var(--vscode-input-background);
+  --input-fg: var(--vscode-input-foreground);
+  --input-border: var(--vscode-input-border, transparent);
+  --focus-border: var(--vscode-focusBorder);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+  color: var(--vscode-foreground);
+  background-color: var(--vscode-editor-background);
+  height: 100vh;
+  overflow: hidden;
+}
+
+#chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+#messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#messages:empty::before {
+  content: "Send a message to start chatting with your agent.";
+  color: var(--vscode-descriptionForeground);
+  text-align: center;
+  margin-top: 40px;
+  font-style: italic;
+}
+
+/* Message bubbles */
+.message {
+  padding: 8px 12px;
+  border-radius: 8px;
+  max-width: 95%;
+  word-wrap: break-word;
+  line-height: 1.5;
+  animation: fadeIn 0.15s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.message.user {
+  background-color: var(--message-user-bg);
+  color: var(--message-user-fg);
+  align-self: flex-end;
+  border-bottom-right-radius: 2px;
+}
+
+.message.assistant {
+  background-color: var(--message-assistant-bg);
+  color: var(--message-assistant-fg);
+  align-self: flex-start;
+  border-bottom-left-radius: 2px;
+}
+
+.message.error {
+  background-color: var(--message-assistant-bg);
+  color: var(--message-assistant-fg);
+  align-self: flex-start;
+  border-bottom-left-radius: 2px;
+}
+
+.message.user.has-error {
+  border: 1px solid var(--vscode-inputValidation-errorBorder, #be1100);
+}
+
+/* Markdown content in assistant messages */
+.message.assistant p {
+  margin: 4px 0;
+}
+
+.message.assistant p:first-child {
+  margin-top: 0;
+}
+
+.message.assistant p:last-child {
+  margin-bottom: 0;
+}
+
+.message.assistant pre {
+  background-color: var(--vscode-textCodeBlock-background);
+  padding: 8px;
+  border-radius: 4px;
+  overflow-x: auto;
+  margin: 8px 0;
+}
+
+.message.assistant code {
+  font-family: var(--vscode-editor-font-family);
+  font-size: var(--vscode-editor-font-size);
+}
+
+.message.assistant code:not(pre code) {
+  background-color: var(--vscode-textCodeBlock-background);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+.message.assistant ul,
+.message.assistant ol {
+  padding-left: 20px;
+  margin: 4px 0;
+}
+
+.message.assistant blockquote {
+  border-left: 3px solid var(--vscode-textBlockQuote-border);
+  padding-left: 10px;
+  margin: 4px 0;
+  opacity: 0.85;
+}
+
+.message.assistant a {
+  color: var(--vscode-textLink-foreground);
+}
+
+.message.assistant a:hover {
+  color: var(--vscode-textLink-activeForeground);
+}
+
+.message.assistant table {
+  border-collapse: collapse;
+  margin: 8px 0;
+}
+
+.message.assistant th,
+.message.assistant td {
+  border: 1px solid var(--border-color);
+  padding: 4px 8px;
+}
+
+/* Input area */
+#input-container {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border-color);
+  background-color: var(--vscode-editor-background);
+}
+
+#message-input {
+  flex: 1;
+  resize: none;
+  background-color: var(--input-bg);
+  color: var(--input-fg);
+  border: 1px solid var(--input-border);
+  border-radius: 4px;
+  padding: 6px 8px;
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+  line-height: 1.4;
+  max-height: 120px;
+  outline: none;
+}
+
+#message-input:focus {
+  border-color: var(--focus-border);
+}
+
+#message-input::placeholder {
+  color: var(--vscode-input-placeholderForeground);
+}
+
+#message-input:disabled {
+  opacity: 0.6;
+}
+
+#send-button,
+#cancel-button {
+  background-color: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  border: none;
+  border-radius: 4px;
+  padding: 6px 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  min-height: 30px;
+}
+
+#send-button:hover,
+#cancel-button:hover {
+  background-color: var(--vscode-button-hoverBackground);
+}
+
+#cancel-button {
+  background-color: var(--vscode-button-secondaryBackground);
+  color: var(--vscode-button-secondaryForeground);
+}
+
+#cancel-button:hover {
+  background-color: var(--vscode-button-secondaryHoverBackground);
+}
+
+/* Loading indicator */
+#loading-indicator {
+  padding: 4px 12px;
+  text-align: left;
+}
+
+.typing-dots span {
+  animation: blink 1.4s infinite;
+  font-size: 20px;
+  color: var(--vscode-descriptionForeground);
+}
+
+.typing-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes blink {
+  0%, 20% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Scrollbar styling */
+#messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+#messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#messages::-webkit-scrollbar-thumb {
+  background-color: var(--vscode-scrollbarSlider-background);
+  border-radius: 3px;
+}
+
+#messages::-webkit-scrollbar-thumb:hover {
+  background-color: var(--vscode-scrollbarSlider-hoverBackground);
+}
